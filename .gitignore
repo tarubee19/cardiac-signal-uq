@@ -1,0 +1,11 @@
+# Never commit patient-level data, splits or models
+*.csv.gz
+dat.csv
+dat_md.csv
+windows.csv
+crp_table.csv
+split_ids*
+*.pkl
+*.joblib
+__pycache__/
+.pytest_cache/
