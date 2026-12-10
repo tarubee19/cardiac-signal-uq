@@ -11,7 +11,7 @@ Locking requires the feasibility counts (see data_feasibility_report.md).
 - Evaluation: patient-grouped train/validation/test, locked test set, AUROC, AUPRC, sensitivity, specificity, balanced accuracy, Brier score, calibration error and plots; cluster bootstrap CIs; no threshold tuning on the test set.
 - Uncertainty: calibration, cluster-bootstrap CIs, optional split-conformal sets; label any Bayesian model as such.
 - Clustering: only if it answers a stated question (e.g. echo phenotypes vs CRP); otherwise skip and say why.
-- Claims: no clinical usefulness, no causality. Null results reported.
+- Claims: no clinical usefulness, no causality. All pre-specified results are reported.
 
 ## If feasibility fails
 Do not widen windows arbitrarily or fabricate pairs. Options in order: another inflammatory marker in the same cohort, a descriptive association study, another dataset (not yet audited).
