@@ -41,7 +41,7 @@ A light sensor on a finger or earlobe records a pulse waveform. The shape of tha
 ## Figures
 ![CalibPPG results](figures/calibppg_results.png)
 ![Zigong echo forest plot](figures/zigong_echo_delta_auroc.png)
-![VitalDB CRP](figures/vitaldb_crp_null.png)
+![VitalDB CRP](figures/vitaldb_crp_link.png)
 
 ## Methods
 Subject- or patient-grouped repeated k-fold cross-validation plus a locked test split; fixed, untuned models; subject-level bootstrap and paired bootstrap for differences; calibration (Brier, ECE); split-conformal prediction (Mondrian by signal-quality tercile); inverse-probability weighting for selective CRP ordering (Zigong). Hyperparameters and decision rules are fixed in each `preregistration.md`.
@@ -49,9 +49,24 @@ Subject- or patient-grouped repeated k-fold cross-validation plus a locked test 
 ## Limitations and reporting notes
 - **Stroke volume is device-estimated** (FloTrac/EV1000 from the arterial waveform), not echo. It depends on age, sex and body size, so the demographics baseline is strong and the PPG gain is modest. PPG alone did not beat the baseline.
 - **Uncertainty is wide:** conformal intervals are about ±30 mL, and coverage was lower (84%) in the group with the strongest signal-quality scores. Quality-based abstention did not give a clear gain (0.75 mL, CI -0.02 to 1.58).
-- **CRP link:** no consistent added information from echo (Zigong; 7 of 8 AUROC-change intervals include zero, the one exception did not replicate across model or threshold) or from stroke volume (VitalDB). Both analyses are underpowered for small effects; the echo sample is sparse and CRP timing is undocumented.
+- **CRP link:** echo and stroke volume added little beyond routine variables (Zigong; 7 of 8 AUROC-change intervals include zero, the one exception did not replicate across model or threshold) or from stroke volume (VitalDB). Both analyses are underpowered for small effects; the echo sample is sparse and CRP timing is undocumented.
 - Single-centre cohorts, finger PPG under anaesthesia rather than earlobe PPG, 250 subjects; associational only, no causal or clinical claims; no novelty claim (PPG-based cardiac-function estimation is an active literature).
-- Earlobe PPG with echo and CRP in one dataset is not available as open data; MIMIC-IV-Echo (credentialed) is the natural next dataset.
+- The datasets used are proxies: no open dataset has earlobe PPG, reference stroke volume, echo and same-day CRP together. See the next-experiment section below.
+
+## Next experiment: what an ideal dataset needs
+The main limitation is that no single open dataset contains every signal of interest together. Each question here was therefore tested on the closest available proxy. The follow-up experiments should be run on a dataset that measures the real quantities directly:
+
+| Requirement | Why it matters | In this repo (proxy) |
+|---|---|---|
+| Raw PPG waveform (ideally earlobe and finger) | Features and models are built on the waveform itself | Finger PPG under anaesthesia (VitalDB) |
+| Reference cardiac output or stroke volume from echo, thermodilution or cardiac MRI | Gives ground truth that is independent of the sensor | Device-estimated SV from the arterial waveform |
+| Measured CRP, time-stamped relative to the cardiac measurement (same day) | Needed to test the cardiac-to-inflammation link properly | Pre-operative CRP, median 1.6 days before surgery; Zigong CRP timing undocumented |
+| Structured echo measures (LVEF, volumes, E/e', strain) in the same patients | Links the signal, the echo and the biomarker | Zigong echo (sparse); VitalDB has no echo |
+| Several hundred to a few thousand patients with repeated visits | Detecting small effects needs power and within-patient change | 250 subjects (VitalDB); 311 complete cases (Zigong) |
+| Awake, ambulatory or ward recordings with clinical context (medication, infection status) | Removes anaesthesia and acute illness as confounders | Surgical patients under anaesthesia |
+| External site for validation | Shows the model generalises beyond one hospital | Single-centre cohorts |
+
+Planned next steps: (1) rerun the PPG-to-stroke-volume pipeline on a dataset with echo or thermodilution reference values and earlobe or finger PPG; (2) rerun the echo-and-CRP analysis on a larger cohort with same-day CRP and structured echo (for example MIMIC-IV-Echo, credentialed); (3) validate on a second centre.
 
 ## Data and reproducibility
 See [`DATA.md`](DATA.md). No patient-level data, splits or trained models are included. The VitalDB project reproduces from open data with four scripts; the Zigong project requires the PhysioNet agreement. Python 3.10+, `pip install -r requirements.txt`.
