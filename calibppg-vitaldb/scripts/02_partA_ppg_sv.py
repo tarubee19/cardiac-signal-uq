@@ -13,7 +13,7 @@ from calibppg.stats import reg_metrics, subject_bootstrap, conformal_q
 SEED = 20261210
 BASE = ["age", "male", "height", "weight", "bmi"]
 SETS = {"base": BASE, "ppg": FEATURES, "base+ppg": BASE + FEATURES}
-MODELS = {"null_mean": lambda: DummyRegressor(),
+MODELS = {"mean_baseline": lambda: DummyRegressor(),
           "ridge": lambda: make_pipeline(StandardScaler(), Ridge(alpha=10.0)),
           "hgb": lambda: HGB(max_depth=3, learning_rate=0.05, max_iter=200, min_samples_leaf=40,
                              l2_regularization=1.0, random_state=SEED)}
@@ -50,7 +50,7 @@ for target in ["sv", "svi"]:
     T = {}; P = {}; y, g = dev[target].values, dev.subjectid.values
     for sname, cols in SETS.items():
         for mname, make in MODELS.items():
-            if mname == "null_mean" and sname != "base": continue
+            if mname == "mean_baseline" and sname != "base": continue
             p = oof(dev, cols, make, target); P[(sname, mname)] = p
             m = reg_metrics(y, p)
             _, lo, hi = subject_bootstrap(g, lambda i: np.abs(y[i] - p[i]).mean(), a.boot)
@@ -60,17 +60,17 @@ for target in ["sv", "svi"]:
         p1, p0 = P[("base+ppg", mname)], P[("base", mname)]
         pt, lo, hi = subject_bootstrap(g, lambda i: np.abs(y[i] - p1[i]).mean() - np.abs(y[i] - p0[i]).mean(), a.boot)
         deltas[mname] = dict(delta_mae_base_plus_ppg_minus_base=pt, ci=[lo, hi])
-    pn = P[("base", "null_mean")]
+    pn = P[("base", "mean_baseline")]
     for mname in ["ridge", "hgb"]:
         p0 = P[("base", mname)]
         pt, lo, hi = subject_bootstrap(g, lambda i: np.abs(y[i] - p0[i]).mean() - np.abs(y[i] - pn[i]).mean(), a.boot)
-        deltas[mname + "_base_vs_null"] = dict(delta_mae=pt, ci=[lo, hi])
+        deltas[mname + "_base_vs_mean"] = dict(delta_mae=pt, ci=[lo, hi])
     R[target] = dict(cv_dev=T, deltas=deltas)
     # locked test: fit on dev, predict test once
     LT = {}
     for sname, cols in SETS.items():
         for mname, make in MODELS.items():
-            if mname == "null_mean" and sname != "base": continue
+            if mname == "mean_baseline" and sname != "base": continue
             p = make().fit(dev[cols].values.astype(float), y).predict(test[cols].values.astype(float))
             LT[f"{sname}|{mname}"] = reg_metrics(test[target].values, p)
     R[target]["locked_test"] = LT
