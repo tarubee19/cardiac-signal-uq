@@ -19,6 +19,6 @@
 
 **Evaluation.** Repeated stratified 5-fold CV (out-of-fold predictions averaged over repeats). Locked 25% test set for P1 (never used for any choice). Metrics: AUROC, AUPRC, Brier, ECE, reliability plot. Uncertainty: patient bootstrap CIs, paired bootstrap for ΔAUROC; split-conformal sets (alpha=0.1) on the locked test set with coverage and set size.
 
-**Decision rules.** Echo "adds information" only if the ΔAUROC 95% CI excludes 0 in P2 for both model types and the sign holds in the 5 mg/L analysis. Otherwise report as no demonstrated added value. Null results are reported as such.
+**Decision rules.** Echo "adds information" only if the ΔAUROC 95% CI excludes 0 in P2 for both model types and the sign holds in the 5 mg/L analysis. Otherwise report as no demonstrated added value.
 
 **Known limits.** Single centre; selection by clinical suspicion (CRP drawn in ~47%); echo missing = not ordered; no timing; ΔAUROC CIs wide at n≈300.
