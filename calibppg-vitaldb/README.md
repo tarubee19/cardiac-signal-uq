@@ -30,13 +30,16 @@ Can finger PPG, together with age, sex, height and weight, estimate cardiac stro
 **Stroke volume and CRP (535 cases with preop CRP within 30 days; 147 above 0.5 mg/dL, 101 above 1.0 mg/dL)**
 - Adding stroke volume/index to clinical variables: AUROC 0.734 to 0.730 (change -0.004, CI -0.011 to 0.004); with preop labs 0.791 to 0.790. At 1.0 mg/dL the largest change was +0.010 (boosting, with labs, CI 0.000 to 0.022).
 - Adjusted association of SVI with log10 CRP: slope -0.74 (95% CI -1.92 to 0.44); unadjusted Spearman 0.003.
-- ![CRP](../figures/vitaldb_crp_null.png)
+- ![CRP](../figures/vitaldb_crp_link.png)
 
 ## Limitations
 - Stroke volume is device-estimated (FloTrac/EV1000 from the arterial waveform), not echo, and depends on age, sex and body size; this is why the demographics baseline is strong and the PPG gain is modest. PPG alone did not beat it.
 - Conformal intervals are wide (about ±30 mL), coverage varies with signal quality, and quality-based abstention gave no clear gain.
-- No consistent CRP signal was detected from stroke volume; the analysis is underpowered for small effects, and CRP timing varies (median 1.6 days before surgery).
+- Stroke volume added little to CRP prediction here; the analysis is underpowered for small effects, and CRP timing varies (median 1.6 days before surgery).
 - Finger PPG under anaesthesia (not earlobe), one hospital, 250 subjects; windows from one case are correlated (handled by subject-level splits and bootstrap). Associational only; no novelty claim.
+
+## Next experiment
+The pipeline should be rerun on a dataset with raw PPG (earlobe and finger), a reference stroke volume or cardiac output from echo or thermodilution, and same-day CRP in the same patients, with several hundred or more subjects, awake recordings and an external site. Details in the [root README](../README.md#next-experiment-what-an-ideal-dataset-needs).
 
 ## Reproduce
 From this folder: `export PYTHONPATH=$PWD`, download VitalDB `cases`, `trks`, `labs` (`https://api.vitaldb.net/cases`, `/trks`, `/labs`; gzip-compressed CSV) into a folder, then:
