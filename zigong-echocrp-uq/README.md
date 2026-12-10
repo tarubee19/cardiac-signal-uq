@@ -1,6 +1,14 @@
-# EchoCRP-UQ: do routine echo measurements add information on elevated CRP? (Zigong HF v1.3)
+# EchoCRP-UQ: echo measurements and elevated CRP in heart failure (Zigong HF v1.3)
 
-**Result: null.** Seven routine echo measurements did not demonstrably improve prediction of elevated admission CRP beyond clinical variables in this single-centre heart-failure cohort. The preregistered rule required a positive AUROC gain for both models at both thresholds; only 1 of 8 A-versus-A+echo comparisons (boosting at 10 mg/L) excluded zero.
+## Research question
+Among hospitalised heart-failure patients with an admission CRP, do routine echocardiographic measurements add predictive information about elevated CRP beyond demographics, vitals, severity class and comorbidities, and are the predictions calibrated and valid on unseen patients?
+
+## Idea and design
+Build CRP-prediction models from routine clinical data (feature set A), add routine labs (B) and the seven echo measurements, and compare them in the same patients with patient-level validation. Design, models and decision rule were fixed before modelling ([`docs/preregistration.md`](docs/preregistration.md)). Outputs: AUROC with bootstrap CIs, calibration, conformal prediction sets, and a selection-bias check.
+
+## Summary of findings
+- Routine clinical variables give AUROC 0.64 (A) for CRP > 10 mg/L; adding routine labs lifts it to 0.85 (B), confirmed on a locked test set (n = 236). Calibration (ECE 0.03 to 0.07) and conformal coverage (92% to 95%) are reported below.
+- Adding seven echo measurements did not change AUROC consistently: 7 of 8 A-versus-A+echo intervals include zero, and the one exception (boosting at 10 mg/L, +0.030) did not appear with logistic regression or at 5 mg/L. The preregistered rule (positive gain for both models at both thresholds) was therefore not met. This analysis is underpowered for effects near 0.03.
 
 ## Data
 Zigong Fourth People's Hospital heart-failure admissions (Dec 2016 to Jun 2019), PhysioNet v1.3, restricted licence ([DATA.md](../DATA.md)). 2,008 rows = 2,008 unique patients, so patient-level splits are leakage-safe. Outcome `high.sensitivity.protein` (mg/L, reference 0 to 5) observed in 941 patients (46.9%). Processed locally; only aggregates are published.
