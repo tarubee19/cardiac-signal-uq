@@ -62,6 +62,9 @@ On top of the full lab model (B) at 10 mg/L, adding echo moved AUROC from 0.817 
 ## Limitations
 Single centre, elderly Chinese HF inpatients, no external validation; CRP drawn in only 47% (selection); no patient has all 7 echo features; timing of CRP vs echo undocumented; associational only; age is categorical; hyperparameters untuned; 8 comparisons without multiplicity correction; calibration plot generated but not reviewed for this write-up.
 
+## Next experiment
+The echo sample here is sparse and CRP timing is undocumented. A stronger test needs same-day CRP, structured echo (LVEF, volumes, E/e', strain) in the same patients, a few thousand patients and a second site for external validation. See the [root README](../README.md#next-experiment-what-an-ideal-dataset-needs).
+
 ## Reproduce (requires PhysioNet access)
 ```
 python scripts/zigong_audit.py --csv dat.csv        # counts only
